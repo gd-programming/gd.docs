@@ -1,7 +1,6 @@
 # Client Guideline String Resource
 
-## Guideline String
-The guideline string is the linearized string format of the guidelines of a level. It is contained within the [inner level string](inner-level-string.md). It is formatted as follows:
+The guideline string is the linearized string format of the guidelines of a level. It is contained within the [inner level string](level-start.md). It is formatted as follows:
 
 `{guideline}~{guideline}~{guideline}~...`, where `guideline` is formatted as:
 
@@ -9,11 +8,11 @@ The guideline string is the linearized string format of the guidelines of a leve
 
 E.g.:
 
-`0.5~0.8~0.7~0.9~1~1` represents the following guidelines:
+`0.5~0~0.7~0.9~1~1` represents the following guidelines:
 
-- Guideline (`0.5~0.8`)
+- Guideline (`0.5~0`)
   - Timestamp: 0.5
-  - Color value: 0.8 (orange)
+  - Color value: 0 (orange)
 - Guideline (`0.7~0.9`)
   - Timestamp: 0.7
   - Color value: 0.9 (yellow)
@@ -26,13 +25,13 @@ The valid supported color values are the following:
 
 | Value | Color  |
 |:------|:-------|
-| 0.8   | orange |
+| 0     | orange |
 | 0.9   | yellow |
 | 1.0   | green  |
 
 ***Unexpected Behavior Information***
 
-- A color value of 0 will result in an orange guideline.
+- A color value of 0.8 will result in an orange guideline.
 - Color values less than 0.8 will result in a transparent guideline.
 - Color values above 0.8 that do not match the yellow or the green guideline color values will result in an orange guideline.
 

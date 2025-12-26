@@ -1,33 +1,70 @@
 # Tags
 
-Throughout Geometry Dash there are various interfaces in which the player an see specialised text. Specialised text is created using a custom tag which Robtop has created. As of Geometry Dash 2.11, there are 3 different types of tags.
+Various text interfaces within the Geometry Dash client can be manipulated using special tags similar to markup languages such as `HTML`. Geometry Dash has 4 primary types of tags:
 
-> - `<c_>` tags assign a specific colour depending on the letter you give you give it. All `<c_>` tags must be closed with `</c>` otherwise the game will crash.<br/><br/>
-> - `<d_>` tags manipulate the delay before a piece of text is sent within a dialog box. The speed you can set is within a range of `000` to `999` ms.<br/><br/>
-> - `<i>` tags are the simplest tags out of everything and all they do is make text appear immediately. `<i>` tags must be closed with `</i>` otherwise the game will crash.
+- Colour Tags
+- Fade Tags
+- Delay Tags
+- Shake Tags
 
-## \<c_> Tags
+## Colour Tags
 
-There are `9` different colour tags that are usable in Geometry Dash. below is a table of them all
+<link rel="stylesheet" href="stylesheets/imageStyles.css">
+<img src="https://raw.githubusercontent.com/Wyliemaster/gddocs/master/assets/screenshots/colour_tags.png" class="alertlayer">
 
-**Note:** The `\` in the examples are **not** a part of a tag! It has been placed there to show the colour of the tag with the game still showing the tag as plain text.   
+Colour Tags are used to style areas of text with colour. They contain both a start and an end tag - the start tag defining which colour should be rendered on screen and the end tag denoting when to stop reading. 
 
-| tag | Colour | Hex Code |
-|:----|:-------|:---------|
-| `<co>` | ![Orange](https://raw.githubusercontent.com/Wyliemaster/gddocs/client/assets/examples/tags/orange.png) | `0xFFA54B` |
-| `<cy>` | ![Yellow](https://raw.githubusercontent.com/Wyliemaster/gddocs/client/assets/examples/tags/yellow.png) |  `0xFFFF48`
-| `<cg>` | ![Green](https://raw.githubusercontent.com/Wyliemaster/gddocs/client/assets/examples/tags/green.png) | `0x40E348` |
-| `<cj>` | ![Light Blue](https://raw.githubusercontent.com/Wyliemaster/gddocs/client/assets/examples/tags/lightBlue.png) | `0x32C8FF` |
-| `<cb>` | ![Blue](https://raw.githubusercontent.com/Wyliemaster/gddocs/client/assets/examples/tags/blue.png) | `0x4A52E1` |
-| `<cp>` | ![Purple](https://raw.githubusercontent.com/Wyliemaster/gddocs/client/assets/examples/tags/purple.png) | `0xFF00FF`
-| `<cl>` | ![Very Light Blue](https://raw.githubusercontent.com/Wyliemaster/gddocs/client/assets/examples/tags/veryLightBlue.png) | `0x60ABEF` |
-| `<cr>` | ![Red](https://raw.githubusercontent.com/Wyliemaster/gddocs/client/assets/examples/tags/red.png) | `0xFFA548` |
-| `<c{anything}>` | ![dark Red](https://raw.githubusercontent.com/Wyliemaster/gddocs/client/assets/examples/tags/any.png) | `0xFF0000` |
+**Usage:** `<cl>Coloured Text!</c>`
 
-## \<d_> Tags
+<link rel="stylesheet" href="stylesheets/colour_tags.css">
 
-`<d_>` tags are used to create a delay before a specific string in dialog boxes. The game detects a `Delay Tag` if the string contains a `<d` and then it reads the next `3` characters and converts them into an `Integer` which then delays the string from being written depending on the number what was written. An example can be found [here](https://github.com/Wyliemaster/gddocs/blob/client/assets/examples/tags/D%20tag%20example.mp4?raw=true)
+| Tag    | Colour code | Example (website only)         |
+| :----- | :---------- | :----------------------------- |
+| `<cb>` | `0x4A52E1`  | <gdfmt><cb>Sample</cb></gdfmt> |
+| `<cg>` | `0x40E348`  | <gdfmt><cg>Sample</cg></gdfmt> |
+| `<cl>` | `0x60ABEF`  | <gdfmt><cl>Sample</cl></gdfmt> |
+| `<cj>` | `0x32C8FF`  | <gdfmt><cj>Sample</cj></gdfmt> |
+| `<cy>` | `0xFFFF00`  | <gdfmt><cy>Sample</cy></gdfmt> |
+| `<co>` | `0xFF5A4B`  | <gdfmt><co>Sample</co></gdfmt> |
+| `<cr>` | `0xFF5A5A`  | <gdfmt><cr>Sample</cr></gdfmt> |
+| `<cp>` | `0xFF00FF`  | <gdfmt><cp>Sample</cp></gdfmt> |
+| `<ca>` | `0x9632FF`  | <gdfmt><ca>Sample</ca></gdfmt> |
+| `<cd>` | `0xFF96FF`  | <gdfmt><cd>Sample</cd></gdfmt> |
+| `<cc>` | `0xFFFF96`  | <gdfmt><cc>Sample</cc></gdfmt> |
+| `<cf>` | `0x96FFFF`  | <gdfmt><cf>Sample</cf></gdfmt> |
+| `<cs>` | `0xFFDC41`  | <gdfmt><cs>Sample</cs></gdfmt> |
+| `<c>`  | `0xFF0000`  | <gdfmt><c>Sample</c></gdfmt>   |
 
-## \<i> Tags
+## Instant/Fade Tags
 
-`<i>` tags are the complete opposite to `Delay Tags` as they display text instantly rather than after a delay. `<i>` tags also require a closing tag which is `</i>` so the game does not crash when parsing the string. An example of an `<i>` tag can be found [here](https://github.com/Wyliemaster/gddocs/blob/client/assets/examples/tags/I%20tags%20example.mp4?raw=true)
+Fade Tags are used to fade in a block of text on screen instead of making it appear character by character. Similarly to colour tags, Fade tags have a start and end tag to denote which piece of text should appear instantly. The number is specified in centiseconds, which is 1/100th of a second.
+
+**Usage:** `Hello, <i100>world!</i>`
+
+![fade-in preview](../assets/images/fadein_tag.gif)
+
+## Delay Tags
+
+Delay tags are used to create a delay before a specific string in dialog boxes. The game detects a Delay Tag if the string contains a `<d` and then it reads the next 3 characters and converts them into an integer. This value is then passed into the [CCDelayTime](https://docs.cocos2d-x.org/api-ref/cplusplus/V2.2/d6/dde/classcocos2d_1_1_c_c_delay_time.html) class from the [cocos2d-x](/) engine which Geometry Dash uses. The number is specified in centiseconds, which is 1/100th of a second.
+
+**Usage:** `uhh<d030>.<d030>.<d030>.`
+
+![delay preview](../assets/images/delay_tag.gif)
+
+## Shake Tags
+
+Shake Tags are used to render shaky text on screen. The number denotes the intensity of the shake.
+
+**Usage:** `<s260>CHOPPER!</s>`
+
+![shake preview](../assets/images/shake_tag.gif)
+
+## Notes
+
+- In 2.1, failing to add an end tag for Colour tags and Instant tags would result in the game crashing, but this was fixed in 2.2
+
+- In 2.1, the Fade tags actually made the block of text appear instantly, and so no number was required. To emulate the old behavior, you can use `<i000>`
+
+- Only Colour tags are usable without modifying the client - via level descriptions and comment bans
+
+- The tags are defined within the `MultilineBitmapFont` class and are sometimes disabled within the create method using a bool
